@@ -1,0 +1,823 @@
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+Cli 6130a47896ce867c6a4a55373441e59e565bad0f
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+building Domain95
+built Domain95
+building Arithmetic95
+built Arithmetic95
+building Target95
+built Target95
+building Margin95
+built Margin95
+building Graph95
+built Graph95
+building Rows95
+built Rows95
+building Cut95
+built Cut95
+building Pivot95
+built Pivot95
+building Weight95
+built Weight95
+building Counts95
+built Counts95
+building Delta95
+built Delta95
+building Template95
+built Template95
+building Orbit95
+built Orbit95
+building Balance95
+built Balance95
+building Charges95
+built Charges95
+building Energy95
+built Energy95
+building Structure95
+built Structure95
+building Isolates95
+built Isolates95
+building Compare95
+built Compare95
+building Coarse95
+built Coarse95
+building Mass95
+built Mass95
+building Final95
+built Final95
+building Main95
+built Main95
+building Audit95
+Family : ℕ → Type
+'RankThree95.Family' depends on axioms: [propext, Quot.sound]
+@Eligible : {n : ℕ} → Family n → Prop
+'RankThree95.Eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@tri : {n : ℕ} → Finset (Fin n) → Family n → Family n
+'RankThree95.tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+@covered : {n : ℕ} → Finset (Fin n) → Family n → Prop
+'RankThree95.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@fromGraph : {n : ℕ} → Finset (Fin n) → Family n → Family n
+'RankThree95.fromGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+charge : ∀ (n u m : ℤ), 0 ≤ n → 0 ≤ u → 1000 * (m + u) ≤ 520 * n → max (3000 * u - 699 * n) 0 * m ≤ 190 * (n * u)
+'RankThree95.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+doubleHigh : ∀ (n H W : ℤ), 10000 ≤ n → 0 ≤ H → H ≤ 200 → n * H ≤ 10 * W → 5 * (H * H) ≤ W
+'RankThree95.doubleHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+margin : ∀ (X W : ℤ), 0 ≤ W → 499 * W ≤ 1000 * X → 19 * X ≤ 440 * X - 210 * W
+'RankThree95.margin' depends on axioms: [propext, Quot.sound]
+lead : ℤ → ℤ → ℤ → ℤ
+'RankThree95.lead' does not depend on any axioms
+remCost : ℤ → ℤ → ℤ → ℤ
+'RankThree95.remCost' does not depend on any axioms
+score : ℤ → ℤ → ℤ → ℤ → ℤ
+'RankThree95.score' does not depend on any axioms
+expansion : ∀ (n s r p : ℤ),
+  2 * (n - 2) * (s ^ 2 - n + r ^ 2) + (n - 3 * s - 3 * r + 4) * (n - s + r + 2 * p) = -n ^ 2 + 6 * n + score n s r p
+'RankThree95.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+remainder : ∀ (s r p : ℤ), p = 0 ∨ p = 1 → -17 * lead s r p - 34 ≤ remCost s r p
+'RankThree95.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+far : ∀ (n s r p : ℤ), 10000 ≤ n → p = 0 ∨ p = 1 → 4 ≤ lead s r p → 2 * n < score n s r p
+'RankThree95.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+near : ∀ (s r p : ℤ), 0 ≤ s → p = 0 ∨ p = 1 → lead s r p < 4 → (s = 0 ∨ s = 1 ∨ s = 2) ∧ (r = 0 ∨ r = 1)
+'RankThree95.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+best : ℤ → ℤ
+'RankThree95.best' does not depend on any axioms
+winner : ℤ → ℤ → ℤ → ℤ → Prop
+'RankThree95.winner' does not depend on any axioms
+classify : ∀ (n s r p : ℤ),
+  10000 ≤ n →
+    0 ≤ s → p = 0 ∨ p = 1 → (n - s + r) % 4 = 2 * p → best n ≤ score n s r p ∧ (best n = score n s r p ↔ winner n s r p)
+'RankThree95.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+@weight : {n : ℕ} → Family n → ℚ
+'RankThree95.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bval : ℤ → ℤ
+'RankThree95.Bval' depends on axioms: [propext]
+minimum95 : ℕ → ℚ
+'RankThree95.minimum95' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incidence : {n : ℕ} → Family n → Fin n → ℕ
+'RankThree95.incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@inside : {n : ℕ} → Finset (Fin n) → Family n → Prop
+'RankThree95.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+@cross : {n : ℕ} → Finset (Fin n) → Finset (Fin n) → Family n
+'RankThree95.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+@row : {n : ℕ} → Family n → ℤ → ℤ → ℤ → Prop
+'RankThree95.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Relabel : {n : ℕ} → Family n → Family n → Prop
+'RankThree95.Relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exact95 : Prop
+'RankThree95.Exact95' depends on axioms: [propext, Classical.choice, Quot.sound]
+oneSide : ∀ (n t U V W H K C : ℤ),
+  10000 ≤ n →
+    99 * n ≤ 100 * t →
+      0 ≤ U →
+        0 ≤ V →
+          0 ≤ W →
+            0 ≤ H →
+              n * H ≤ 10 * W →
+                t - U - V + W - H ≤ 2 * K →
+                  440 * n * K - 210 * n * W + 1000 * (n - 2) * U * V ≤ 1000 * C → 1000 * C ≤ 126 * n ^ 2 → U = 0 ∨ V = 0
+'RankThree95.oneSide' depends on axioms: [propext, Classical.choice, Quot.sound]
+highSurplus : ∀ (n W H X : ℤ),
+  10000 ≤ n → 0 ≤ H → n * H ≤ 10 * W → W = 0 ∨ n ≤ 10 * W → 0 ≤ X → W - H - 1 ≤ 2 * X → 499 * W ≤ 1000 * X
+'RankThree95.highSurplus' depends on axioms: [propext, Quot.sound]
+rigidity : ∀ (n W H k l k₀ m mLL I C : ℤ),
+  10000 ≤ n →
+    0 ≤ H →
+      n * H ≤ 10 * W →
+        W = 0 ∨ n ≤ 10 * W →
+          k₀ ≤ k →
+            0 ≤ l →
+              W - H - 1 ≤ 2 * (k + l - k₀) →
+                0 ≤ mLL →
+                  0 ≤ I →
+                    (W = 0 → m = mLL) →
+                      440 * n * (k + l - k₀) - 210 * n * W + 399 * n * mLL + 3000 * I ≤ 1000 * C →
+                        19 * n * (k + l - k₀) + 399 * n * mLL + 3000 * I ≤ 1000 * C ∧
+                          (C ≤ 0 → C = 0 ∧ k = k₀ ∧ l = 0 ∧ W = 0 ∧ m = 0 ∧ I = 0)
+'RankThree95.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mem_tri_iff : ∀ {n : ℕ} {E : Family n} {R X : Finset (Fin n)},
+  X ∈ tri R E ↔ X ⊆ R ∧ X.card = 3 ∧ Finset.powersetCard 2 X ⊆ E
+'RankThree95.mem_tri_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mem_fromGraph_iff : ∀ {n : ℕ} {E : Family n} {R X : Finset (Fin n)},
+  X ∈ fromGraph R E ↔
+    X ⊆ Finset.univ \ R ∧ X.card = 1 ∨ X ⊆ R ∧ X.card = 2 ∧ X ∉ E ∨ X ⊆ R ∧ X.card = 3 ∧ Finset.powersetCard 2 X ⊆ E
+'RankThree95.mem_fromGraph_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@eligible_empty_singleton : ∀ {n : ℕ}, Eligible {∅}
+'RankThree95.eligible_empty_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+graph_zero_obstruction : covered ∅ ∅ ∧ ¬Eligible (fromGraph ∅ ∅)
+'RankThree95.graph_zero_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Eligible.to_graph : ∀ {n : ℕ} {F : Family n},
+  Eligible F → F = {∅} ∨ ∃ R E, (R.card = 0 ∨ 2 ≤ R.card) ∧ covered R E ∧ F = fromGraph R E
+'RankThree95.Eligible.to_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@covered.eligible : ∀ {n : ℕ} {E : Family n} {R : Finset (Fin n)},
+  covered R E → 0 < n → R.card = 0 ∨ 2 ≤ R.card → Eligible (fromGraph R E)
+'RankThree95.covered.eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@eligible_iff_graph : ∀ {n : ℕ},
+  0 < n → ∀ (F : Family n), Eligible F ↔ F = {∅} ∨ ∃ R E, (R.card = 0 ∨ 2 ≤ R.card) ∧ covered R E ∧ F = fromGraph R E
+'RankThree95.eligible_iff_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+eligible_zero_iff : ∀ (F : Family 0), Eligible F ↔ F = {∅}
+'RankThree95.eligible_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@eligible_iff_graph_all : ∀ {n : ℕ} (F : Family n),
+  Eligible F ↔ F = {∅} ∨ 0 < n ∧ ∃ R E, (R.card = 0 ∨ 2 ≤ R.card) ∧ covered R E ∧ F = fromGraph R E
+'RankThree95.eligible_iff_graph_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+@inside.adjoin_pair : ∀ {n : ℕ} {A P : Finset (Fin n)} {D : Family n},
+  inside (A \ P) D → P ⊆ A → P.card = 2 → inside A (insert P D)
+'RankThree95.inside.adjoin_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@inside_path : ∀ {n : ℕ} {x y z : Fin n}, x ≠ y → x ≠ z → y ≠ z → inside {x, y, z} {{x, y}, {x, z}}
+'RankThree95.inside_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+@exists_inside : ∀ {n : ℕ} (A : Finset (Fin n)), A.card ≠ 1 → ∃ D, inside A D
+'RankThree95.exists_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+@exists_row_of_sizes : ∀ {n a b : ℕ} {s r p : ℤ},
+  a + b ≤ n → 2 ≤ a → ↑n - ↑a - ↑b = s → ↑a - ↑b = r → ↑a % 2 = p → ∃ F, row F s r p
+'RankThree95.exists_row_of_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@winner_exists_row : ∀ {n : ℕ}, 10000 ≤ n → ∀ (s r p : ℤ), winner (↑n) s r p → ∃ F, row F s r p
+'RankThree95.winner_exists_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IsMaxCut : {n : ℕ} → Finset (Fin n) → Family n → Finset (Fin n) → Finset (Fin n) → Prop
+'RankThree95.IsMaxCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+@exists_maxCut : ∀ {n : ℕ} (R : Finset (Fin n)) (E : Family n), ∃ A B, IsMaxCut R E A B
+'RankThree95.exists_maxCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+@cross_swap : ∀ {n : ℕ} (A B : Finset (Fin n)), cross A B = cross B A
+'RankThree95.cross_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IsMaxCut.symm : ∀ {n : ℕ} {A B R : Finset (Fin n)} {E : Family n}, IsMaxCut R E A B → IsMaxCut R E B A
+'RankThree95.IsMaxCut.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mem_cross_iff : ∀ {n : ℕ} {A B : Finset (Fin n)},
+  Disjoint A B → ∀ {Y : Finset (Fin n)}, Y ∈ cross A B ↔ ∃ a ∈ A, ∃ b ∈ B, Y = {a, b}
+'RankThree95.mem_cross_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@cross_unique : ∀ {n : ℕ} {A B : Finset (Fin n)},
+  Disjoint A B → ∀ {a b c d : Fin n}, a ∈ A → b ∈ B → c ∈ A → d ∈ B → {a, b} = {c, d} → a = c ∧ b = d
+'RankThree95.cross_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+@card_cross : ∀ {n : ℕ} {A B : Finset (Fin n)}, Disjoint A B → Finset.card (cross A B) = A.card * B.card
+'RankThree95.card_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incidence_cross : ∀ {n : ℕ} {A B : Finset (Fin n)} {x : Fin n}, Disjoint A B → x ∈ A → incidence (cross A B) x = B.card
+'RankThree95.incidence_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+@incidence_split : ∀ {n : ℕ} {A B : Finset (Fin n)} {x : Fin n},
+  Disjoint A B → x ∈ A → ∀ (E : Family n), incidence (cross A B ∩ E) x + incidence (cross A B \ E) x = B.card
+'RankThree95.incidence_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IsMaxCut.move : ∀ {n : ℕ} {A B R : Finset (Fin n)} {E : Family n} {x : Fin n},
+  IsMaxCut R E A B → x ∈ A → incidence (Finset.powersetCard 2 A ∩ E) x ≤ incidence (cross A B ∩ E) x
+'RankThree95.IsMaxCut.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IsMaxCut.cap : ∀ {n : ℕ} {A B R : Finset (Fin n)} {E : Family n} {x : Fin n},
+  IsMaxCut R E A B → x ∈ A → incidence (Finset.powersetCard 2 A ∩ E) x + incidence (cross A B \ E) x ≤ B.card
+'RankThree95.IsMaxCut.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@cut_identity : ∀ {n : ℕ} {A B R : Finset (Fin n)},
+  Disjoint A B →
+    A ∪ B = R →
+      ∀ (E : Family n),
+        4 * ↑(Finset.card (cross A B \ E)) + (↑A.card - ↑B.card) ^ 2 = ↑R.card ^ 2 - 4 * ↑(Finset.card (cross A B ∩ E))
+'RankThree95.cut_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IsMaxCut.cap_right : ∀ {n : ℕ} {A B R : Finset (Fin n)} {E : Family n} {x : Fin n},
+  IsMaxCut R E A B → x ∈ B → incidence (Finset.powersetCard 2 B ∩ E) x + incidence (cross A B \ E) x ≤ A.card
+'RankThree95.IsMaxCut.cap_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IsMaxCut.defect_le : ∀ {n : ℕ} {A B R : Finset (Fin n)} {E : Family n},
+  IsMaxCut R E A B →
+    ∀ {C D : Finset (Fin n)},
+      Disjoint C D →
+        C ∪ D = R →
+          ∀ {k : ℤ},
+            ↑R.card ^ 2 - 4 * ↑(Finset.card (cross C D ∩ E)) ≤ k →
+              4 * ↑(Finset.card (cross A B \ E)) + (↑A.card - ↑B.card) ^ 2 ≤ k
+'RankThree95.IsMaxCut.defect_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+imbalance : ∀ (n r : ℤ), 10000 ≤ n → r ^ 2 ≤ 8 * n → 100 * r ≤ 3 * n
+'RankThree95.imbalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@cut_balance : ∀ {n : ℕ} {A B R : Finset (Fin n)},
+  Disjoint A B →
+    A ∪ B = R →
+      10000 ≤ n →
+        99 * n ≤ 100 * R.card →
+          (↑A.card - ↑B.card) ^ 2 ≤ 8 * ↑n →
+            (48 * n ≤ 100 * A.card ∧ 100 * A.card ≤ 52 * n) ∧ 48 * n ≤ 100 * B.card ∧ 100 * B.card ≤ 52 * n
+'RankThree95.cut_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@singles : {n : ℕ} → Finset (Fin n) → Family n → Family n
+'RankThree95.singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+@neighbors : {n : ℕ} → Finset (Fin n) → Family n → Fin n → Finset (Fin n)
+'RankThree95.neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+@uniform_incidence_sum : ∀ {n : ℕ} {R : Finset (Fin n)} {E : Family n} {k : ℕ},
+  E ⊆ Finset.powersetCard k R → ∑ x ∈ R, incidence E x = k * Finset.card E
+'RankThree95.uniform_incidence_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@singles_incidence_sum : ∀ {n : ℕ} (R : Finset (Fin n)) (E : Family n),
+  ∑ v ∈ R, incidence (singles R E) v = 3 * Finset.card (singles R E)
+'RankThree95.singles_incidence_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@card_neighbors : ∀ {n : ℕ} {R : Finset (Fin n)} {E : Family n},
+  E ⊆ Finset.powersetCard 2 R → ∀ (v : Fin n), (neighbors R E v).card = incidence E v
+'RankThree95.card_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pair_in_triple : ∀ {n : ℕ} {v a b : Fin n} {Y : Finset (Fin n)},
+  Y ∈ Finset.powersetCard 2 {v, a, b} → Y = {v, a} ∨ Y = {v, b} ∨ Y = {a, b}
+'RankThree95.pair_in_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pivot_pair : ∀ {n : ℕ} {R : Finset (Fin n)} {E : Family n} {v a b : Fin n},
+  v ∈ R → a ∈ neighbors R E v → b ∈ R \ neighbors R E v → {a, b} ∉ E → v ∉ {a, b} ∧ {v, a, b} ∈ singles R E
+'RankThree95.pivot_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@pivot_missing : ∀ {n : ℕ} {R : Finset (Fin n)} {v : Fin n},
+  v ∈ R → ∀ (E : Family n), Finset.card (cross (neighbors R E v) (R \ neighbors R E v) \ E) ≤ incidence (singles R E) v
+'RankThree95.pivot_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IsMaxCut.pivot : ∀ {n : ℕ} {R : Finset (Fin n)} {E : Family n} {v : Fin n} {A B : Finset (Fin n)},
+  IsMaxCut R E A B →
+    E ⊆ Finset.powersetCard 2 R →
+      v ∈ R →
+        4 * ↑(Finset.card (cross A B \ E)) + (↑A.card - ↑B.card) ^ 2 ≤
+          4 * ↑(incidence (singles R E) v) + (2 * ↑(incidence E v) - ↑R.card) ^ 2
+'RankThree95.IsMaxCut.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+@weight_uniform : ∀ {n : ℕ} {F : Family n} {k : ℕ}, (∀ X ∈ F, X.card = k) → weight F = ↑(Finset.card F) / ↑(n.choose k)
+'RankThree95.weight_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+@weight_fromGraph : ∀ {n : ℕ} {R : Finset (Fin n)} {E : Family n},
+  E ⊆ Finset.powersetCard 2 R →
+    weight (fromGraph R E) =
+      (↑n - ↑R.card) / ↑n + (↑(R.card.choose 2) - ↑(Finset.card E)) / ↑(n.choose 2) +
+        ↑(Finset.card (tri R E)) / ↑(n.choose 3)
+'RankThree95.weight_fromGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@cast_choose_three95 : ∀ {n : ℕ}, 3 ≤ n → ↑(n.choose 3) = ↑n * (↑n - 1) * (↑n - 2) / 6
+'RankThree95.cast_choose_three95' depends on axioms: [propext, Classical.choice, Quot.sound]
+eightE : ℤ → ℤ → ℤ → ℤ → ℤ
+'RankThree95.eightE' does not depend on any axioms
+denom95 : ℕ → ℚ
+'RankThree95.denom95' depends on axioms: [propext, Classical.choice, Quot.sound]
+@denom95_pos : ∀ {n : ℕ}, 3 ≤ n → 0 < denom95 n
+'RankThree95.denom95_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@weight_eightE : ∀ {n : ℕ} {R : Finset (Fin n)} {E : Family n},
+  3 ≤ n →
+    E ⊆ Finset.powersetCard 2 R →
+      denom95 n * (weight (fromGraph R E) - 1 / 2) = ↑(eightE ↑n ↑R.card ↑(Finset.card E) ↑(Finset.card (tri R E)))
+'RankThree95.weight_eightE' depends on axioms: [propext, Classical.choice, Quot.sound]
+@minimum_eightE : ∀ {n : ℕ}, 3 ≤ n → denom95 n * (minimum95 n - 1 / 2) = ↑(-Bval ↑n)
+'RankThree95.minimum_eightE' depends on axioms: [propext, Classical.choice, Quot.sound]
+@weight_difference : ∀ {n : ℕ} {R : Finset (Fin n)} {E : Family n},
+  3 ≤ n →
+    E ⊆ Finset.powersetCard 2 R →
+      denom95 n * (weight (fromGraph R E) - minimum95 n) =
+        ↑(eightE ↑n ↑R.card ↑(Finset.card E) ↑(Finset.card (tri R E)) - -Bval ↑n)
+'RankThree95.weight_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+@minimum_le_weight_iff : ∀ {n : ℕ} {R : Finset (Fin n)} {E : Family n},
+  3 ≤ n →
+    E ⊆ Finset.powersetCard 2 R →
+      (minimum95 n ≤ weight (fromGraph R E) ↔ -Bval ↑n ≤ eightE ↑n ↑R.card ↑(Finset.card E) ↑(Finset.card (tri R E)))
+'RankThree95.minimum_le_weight_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@weight_le_minimum_iff : ∀ {n : ℕ} {R : Finset (Fin n)} {E : Family n},
+  3 ≤ n →
+    E ⊆ Finset.powersetCard 2 R →
+      (weight (fromGraph R E) ≤ minimum95 n ↔ eightE ↑n ↑R.card ↑(Finset.card E) ↑(Finset.card (tri R E)) ≤ -Bval ↑n)
+'RankThree95.weight_le_minimum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@weight_eq_minimum_iff : ∀ {n : ℕ} {R : Finset (Fin n)} {E : Family n},
+  3 ≤ n →
+    E ⊆ Finset.powersetCard 2 R →
+      (weight (fromGraph R E) = minimum95 n ↔ eightE ↑n ↑R.card ↑(Finset.card E) ↑(Finset.card (tri R E)) = -Bval ↑n)
+'RankThree95.weight_eq_minimum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+neg_Bval_eq_best : ∀ (n : ℤ), -Bval n = -n ^ 2 + 6 * n + best n
+'RankThree95.neg_Bval_eq_best' depends on axioms: [propext, Quot.sound]
+@eightE_competitor : ∀ {n : ℕ} {R : Finset (Fin n)} {E : Family n},
+  3 ≤ n →
+    E ⊆ Finset.powersetCard 2 R →
+      weight (fromGraph R E) ≤ minimum95 n →
+        eightE ↑n ↑R.card ↑(Finset.card E) ↑(Finset.card (tri R E)) ≤ -↑n ^ 2 + 8 * ↑n
+'RankThree95.eightE_competitor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@weight_no_remaining : ∀ {n : ℕ} {R : Finset (Fin n)} {E : Family n},
+  3 ≤ n → E ⊆ Finset.powersetCard 2 R → R.card = 0 → weight (fromGraph R E) = 1
+'RankThree95.weight_no_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+@weight_contains_empty : ∀ {n : ℕ} {F : Family n}, Eligible F → ∅ ∈ F → weight F = 1
+'RankThree95.weight_contains_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@minimum95_lt_half : ∀ {n : ℕ}, 10000 ≤ n → minimum95 n < 1 / 2
+'RankThree95.minimum95_lt_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+eightE_template : ∀ (n a b k p : ℤ),
+  2 * k = a + p → eightE n (a + b) (a * b + k) (b * k) = -n ^ 2 + 6 * n + score n (n - a - b) (a - b) p
+'RankThree95.eightE_template' depends on axioms: [propext, Classical.choice, Quot.sound]
+@weight_template : ∀ {n : ℕ} {R : Finset (Fin n)} {E : Family n} {a b k p : ℤ},
+  10000 ≤ n →
+    E ⊆ Finset.powersetCard 2 R →
+      ↑R.card = a + b →
+        ↑(Finset.card E) = a * b + k →
+          ↑(Finset.card (tri R E)) = b * k →
+            2 * k = a + p →
+              p = a % 2 →
+                minimum95 n ≤ weight (fromGraph R E) ∧
+                  (weight (fromGraph R E) = minimum95 n ↔ winner (↑n) (↑n - a - b) (a - b) p)
+'RankThree95.weight_template' depends on axioms: [propext, Classical.choice, Quot.sound]
+@sum_filter_swap95 : ∀ {α β : Type} (s : Finset α) (t : Finset β) (r : α → β → Prop)
+  [inst : (a : α) → (b : β) → Decidable (r a b)], ∑ a ∈ s, (Finset.filter (r a) t).card = ∑ b ∈ t, {a ∈ s | r a b}.card
+'RankThree95.sum_filter_swap95' depends on axioms: [propext, Classical.choice, Quot.sound]
+@sum_incidence_uniform : ∀ {n : ℕ} {R : Finset (Fin n)} {E : Family n} {k : ℕ},
+  E ⊆ Finset.powersetCard k R → ∑ x ∈ R, incidence E x = k * Finset.card E
+'RankThree95.sum_incidence_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+@sum_incidence_edges : ∀ {n : ℕ} {R : Finset (Fin n)} {E : Family n},
+  E ⊆ Finset.powersetCard 2 R → ∑ x ∈ R, incidence E x = 2 * Finset.card E
+'RankThree95.sum_incidence_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+@induced_filter95 : ∀ {n : ℕ} {R : Finset (Fin n)} {E : Family n},
+  E ⊆ Finset.powersetCard 2 R → ∀ (X : Finset (Fin n)), Finset.powersetCard 2 X ∩ E = {e ∈ E | e ⊆ X}
+'RankThree95.induced_filter95' depends on axioms: [propext, Classical.choice, Quot.sound]
+@sum_induced_edges95 : ∀ {n : ℕ} {R : Finset (Fin n)} {E : Family n},
+  E ⊆ Finset.powersetCard 2 R →
+    ∑ X ∈ Finset.powersetCard 3 R, (Finset.powersetCard 2 X ∩ E).card + 2 * Finset.card E = R.card * Finset.card E
+'RankThree95.sum_induced_edges95' depends on axioms: [propext, Classical.choice, Quot.sound]
+@edge_pair_count95 : ∀ {n : ℕ} {R e f : Finset (Fin n)},
+  e ∈ Finset.powersetCard 2 R →
+    f ∈ Finset.powersetCard 2 R → e ≠ f → {x ∈ R | x ∈ e ∩ f}.card = {X ∈ Finset.powersetCard 3 R | e ∪ f ⊆ X}.card
+'RankThree95.edge_pair_count95' depends on axioms: [propext, Classical.choice, Quot.sound]
+@sum_wedges95 : ∀ {n : ℕ} {R : Finset (Fin n)} {E : Family n},
+  E ⊆ Finset.powersetCard 2 R →
+    ∑ x ∈ R, {e ∈ E | x ∈ e}.offDiag.card = ∑ X ∈ Finset.powersetCard 3 R, (Finset.powersetCard 2 X ∩ E).offDiag.card
+'RankThree95.sum_wedges95' depends on axioms: [propext, Classical.choice, Quot.sound]
+@sum_incidence_sq95 : ∀ {n : ℕ} {R : Finset (Fin n)} {E : Family n},
+  E ⊆ Finset.powersetCard 2 R →
+    ∑ x ∈ R, incidence E x ^ 2 =
+      ∑ X ∈ Finset.powersetCard 3 R, (Finset.powersetCard 2 X ∩ E).offDiag.card + 2 * Finset.card E
+'RankThree95.sum_incidence_sq95' depends on axioms: [propext, Classical.choice, Quot.sound]
+@triple_identity95 : ∀ {n : ℕ} (X : Finset (Fin n)) (E : Family n),
+  X.card = 3 →
+    (if (Finset.powersetCard 2 X ∩ E).card = 1 then 1 else 0) + (Finset.powersetCard 2 X ∩ E).offDiag.card =
+      (Finset.powersetCard 2 X ∩ E).card + if Finset.powersetCard 2 X ⊆ E then 3 else 0
+'RankThree95.triple_identity95' depends on axioms: [propext, Classical.choice, Quot.sound]
+@oneEdgeTriples : {n : ℕ} → Finset (Fin n) → Family n → Family n
+'RankThree95.oneEdgeTriples' depends on axioms: [propext, Classical.choice, Quot.sound]
+@oneEdge_identity : ∀ {n : ℕ} {R : Finset (Fin n)} {E : Family n},
+  E ⊆ Finset.powersetCard 2 R →
+    Finset.card (oneEdgeTriples R E) + ∑ x ∈ R, incidence E x ^ 2 = R.card * Finset.card E + 3 * Finset.card (tri R E)
+'RankThree95.oneEdge_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@sum_oneEdge_incidence : ∀ {n : ℕ} (R : Finset (Fin n)) (E : Family n),
+  ∑ x ∈ R, incidence (oneEdgeTriples R E) x = 3 * Finset.card (oneEdgeTriples R E)
+'RankThree95.sum_oneEdge_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@cut_edge_count : ∀ {n : ℕ} {A B R : Finset (Fin n)} {E : Family n},
+  Disjoint A B →
+    A ∪ B = R →
+      E ⊆ Finset.powersetCard 2 R →
+        Finset.card E + Finset.card (cross A B \ E) =
+          A.card * B.card + (Finset.powersetCard 2 A ∩ E).card + (Finset.powersetCard 2 B ∩ E).card
+'RankThree95.cut_edge_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@sum_edge_cost95 : ∀ {n : ℕ} {R : Finset (Fin n)} {E : Family n},
+  E ⊆ Finset.powersetCard 2 R → ∀ (w : Fin n → ℕ), ∑ e ∈ E, ∑ x ∈ e, w x = ∑ x ∈ R, w x * incidence E x
+'RankThree95.sum_edge_cost95' depends on axioms: [propext, Classical.choice, Quot.sound]
+@missing_opp_le95 : ∀ {n : ℕ} {A B : Finset (Fin n)} {x : Fin n},
+  Disjoint A B → x ∈ A → ∀ (E : Family n), {y ∈ B | {x, y} ∉ E}.card ≤ incidence (cross A B \ E) x
+'RankThree95.missing_opp_le95' depends on axioms: [propext, Classical.choice, Quot.sound]
+@good_ext95 : ∀ {n : ℕ} {A B R e : Finset (Fin n)} {E : Family n} {y : Fin n},
+  Disjoint A B →
+    A ∪ B = R →
+      e ∈ Finset.powersetCard 2 A ∩ E → y ∈ B → (∀ x ∈ e, {x, y} ∈ E) → insert y e ∈ tri R E ∧ insert y e ∩ A = e
+'RankThree95.good_ext95' depends on axioms: [propext, Classical.choice, Quot.sound]
+@edge_triangles_le95 : ∀ {n : ℕ} {A B R e : Finset (Fin n)} {E : Family n},
+  Disjoint A B →
+    A ∪ B = R →
+      e ∈ Finset.powersetCard 2 A ∩ E → B.card ≤ {X ∈ tri R E | X ∩ A = e}.card + ∑ x ∈ e, incidence (cross A B \ E) x
+'RankThree95.edge_triangles_le95' depends on axioms: [propext, Classical.choice, Quot.sound]
+@side_triangles_le95 : ∀ {n : ℕ} {A B R : Finset (Fin n)},
+  Disjoint A B →
+    A ∪ B = R →
+      ∀ (E : Family n),
+        B.card * (Finset.powersetCard 2 A ∩ E).card ≤
+          {X ∈ tri R E | X ∩ A ∈ Finset.powersetCard 2 A ∩ E}.card +
+            ∑ x ∈ R, incidence (cross A B \ E) x * incidence (Finset.powersetCard 2 A ∩ E) x
+'RankThree95.side_triangles_le95' depends on axioms: [propext, Classical.choice, Quot.sound]
+@internalTriangles95 : {n : ℕ} → Finset (Fin n) → Finset (Fin n) → Finset (Fin n) → Family n → Family n
+'RankThree95.internalTriangles95' depends on axioms: [propext, Classical.choice, Quot.sound]
+@cut_triangles_strong : ∀ {n : ℕ} {A B R : Finset (Fin n)},
+  Disjoint A B →
+    A ∪ B = R →
+      ∀ (E : Family n),
+        B.card * (Finset.powersetCard 2 A ∩ E).card + A.card * (Finset.powersetCard 2 B ∩ E).card +
+            Finset.card (internalTriangles95 A B R E) ≤
+          Finset.card (tri R E) +
+            ∑ x ∈ R,
+              incidence (cross A B \ E) x *
+                (incidence (Finset.powersetCard 2 A ∩ E) x + incidence (Finset.powersetCard 2 B ∩ E) x)
+'RankThree95.cut_triangles_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+@cut_triangles_le : ∀ {n : ℕ} {A B R : Finset (Fin n)},
+  Disjoint A B →
+    A ∪ B = R →
+      ∀ (E : Family n),
+        B.card * (Finset.powersetCard 2 A ∩ E).card + A.card * (Finset.powersetCard 2 B ∩ E).card ≤
+          Finset.card (tri R E) +
+            ∑ x ∈ R,
+              incidence (cross A B \ E) x *
+                (incidence (Finset.powersetCard 2 A ∩ E) x + incidence (Finset.powersetCard 2 B ∩ E) x)
+'RankThree95.cut_triangles_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@inside.card_twice : ∀ {n : ℕ} {A : Finset (Fin n)} {D : Family n}, inside A D → 2 * Finset.card D = A.card + A.card % 2
+'RankThree95.inside.card_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+@inside.card_cross_union : ∀ {n : ℕ} {A B : Finset (Fin n)} {D : Family n},
+  inside A D → Disjoint A B → Finset.card (cross A B ∪ D) = A.card * B.card + Finset.card D
+'RankThree95.inside.card_cross_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+@inside.insert_mem_tri : ∀ {n : ℕ} {A B P : Finset (Fin n)} {D : Family n} {b : Fin n},
+  inside A D → Disjoint A B → b ∈ B → P ∈ D → insert b P ∈ tri (A ∪ B) (cross A B ∪ D)
+'RankThree95.inside.insert_mem_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+@inside.covered : ∀ {n : ℕ} {A B : Finset (Fin n)} {D : Family n},
+  inside A D → Disjoint A B → B.Nonempty → covered (A ∪ B) (cross A B ∪ D)
+'RankThree95.inside.covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@inside.two_incident : ∀ {n : ℕ} {A : Finset (Fin n)} {D : Family n} {x y z : Fin n},
+  inside A D → x ∈ A → {x, y} ∈ D → {x, z} ∈ D → y ≠ x → y ≠ z → incidence D x = 2
+'RankThree95.inside.two_incident' depends on axioms: [propext, Classical.choice, Quot.sound]
+@inside.no_triangle : ∀ {n : ℕ} {A T : Finset (Fin n)} {D : Family n},
+  inside A D → T ⊆ A → T.card = 3 → ¬Finset.powersetCard 2 T ⊆ D
+'RankThree95.inside.no_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@inside.triangle_decomp : ∀ {n : ℕ} {A B T : Finset (Fin n)} {D : Family n},
+  inside A D → Disjoint A B → T ∈ tri (A ∪ B) (cross A B ∪ D) → ∃ b ∈ B, ∃ P ∈ D, insert b P = T
+'RankThree95.inside.triangle_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+@inside.card_tri : ∀ {n : ℕ} {A B : Finset (Fin n)} {D : Family n},
+  inside A D → Disjoint A B → Finset.card (tri (A ∪ B) (cross A B ∪ D)) = B.card * Finset.card D
+'RankThree95.inside.card_tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+@winner_side_bounds : ∀ {n : ℕ} {A B : Finset (Fin n)},
+  10000 ≤ n →
+    ∀ {s r p : ℤ}, winner (↑n) s r p → ↑n - ↑A.card - ↑B.card = s → ↑A.card - ↑B.card = r → 2 ≤ A.card ∧ 1 ≤ B.card
+'RankThree95.winner_side_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+@row.eligible : ∀ {n : ℕ} {F : Family n} {s r p : ℤ}, row F s r p → 10000 ≤ n → winner (↑n) s r p → Eligible F
+'RankThree95.row.eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+@inside.isolated_pair : ∀ {n : ℕ} {A : Finset (Fin n)} {D : Family n},
+  inside A D → A.card ≠ 0 → A.card ≠ 3 → ∃ P ∈ D, ∀ x ∈ P, incidence D x = 1
+'RankThree95.inside.isolated_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@inside.remove_isolated : ∀ {n : ℕ} {A P : Finset (Fin n)} {D : Family n},
+  inside A D → P ∈ D → (∀ x ∈ P, incidence D x = 1) → inside (A \ P) (Finset.erase D P)
+'RankThree95.inside.remove_isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+@inside.three_repr : ∀ {n : ℕ} {A : Finset (Fin n)} {D : Family n},
+  inside A D → A.card = 3 → ∃ c ∈ A, D = (Finset.powersetCard 2 A).erase (A.erase c)
+'RankThree95.inside.three_repr' depends on axioms: [propext, Classical.choice, Quot.sound]
+@map_agrees : ∀ {α β : Type} {f g : α ↪ β} {U : Finset α}, (∀ x ∈ U, f x = g x) → Finset.map f U = Finset.map g U
+'RankThree95.map_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+@extend_outside : ∀ {n : ℕ} {P Q S : Finset (Fin n)} (e : Equiv.Perm (Fin n)),
+  Disjoint S P →
+    Disjoint (Finset.map (Equiv.toEmbedding e) S) Q →
+      P.card = Q.card → ∃ f, (∀ x ∈ S, f x = e x) ∧ Finset.map (Equiv.toEmbedding f) P = Q
+'RankThree95.extend_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+@liftPerm : {n : ℕ} → Equiv.Perm (Fin n) → Finset (Fin n) ↪ Finset (Fin n)
+'RankThree95.liftPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@inside.map_agrees_on : ∀ {n : ℕ} {A : Finset (Fin n)} {D : Family n},
+  inside A D →
+    ∀ {e f : Equiv.Perm (Fin n)}, (∀ x ∈ A, f x = e x) → Finset.map (liftPerm f) D = Finset.map (liftPerm e) D
+'RankThree95.inside.map_agrees_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+@inside.iso : ∀ {n : ℕ} {A C : Finset (Fin n)} {D E : Family n},
+  inside A D →
+    inside C E → A.card = C.card → ∃ e, Finset.map (Equiv.toEmbedding e) A = C ∧ Finset.map (liftPerm e) D = E
+'RankThree95.inside.iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+@map_cross_perm : ∀ {n : ℕ} (e : Equiv.Perm (Fin n)) (A B : Finset (Fin n)),
+  Finset.map (liftPerm e) (cross A B) = cross (Finset.map (Equiv.toEmbedding e) A) (Finset.map (Equiv.toEmbedding e) B)
+'RankThree95.map_cross_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@relabel_fromGraph : ∀ {n : ℕ} (e : Equiv.Perm (Fin n)) (A : Finset (Fin n)) (D : Family n),
+  Relabel (fromGraph A D) (fromGraph (Finset.map (Equiv.toEmbedding e) A) (Finset.map (liftPerm e) D))
+'RankThree95.relabel_fromGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@row.relabel_same : ∀ {n : ℕ} {F G : Family n} {s r p : ℤ}, row F s r p → row G s r p → Relabel F G
+'RankThree95.row.relabel_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mem_singleton_fromGraph : ∀ {n : ℕ} {A : Finset (Fin n)} {D : Family n} (x : Fin n), {x} ∈ fromGraph A D ↔ x ∉ A
+'RankThree95.mem_singleton_fromGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@row.singleton_invariant : ∀ {n : ℕ} {F G : Family n} {s r p u v w : ℤ}, row F s r p → row G u v w → Relabel F G → s = u
+'RankThree95.row.singleton_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+@winner_relabel_iff : ∀ {n : ℕ} (s r p u v w : ℤ),
+  winner (↑n) s r p →
+    winner (↑n) u v w → ∀ (F G : Family n), row F s r p → row G u v w → (Relabel F G ↔ s = u ∧ r = v ∧ p = w)
+'RankThree95.winner_relabel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+pivot_error : ∀ (n t d : ℤ), 10000 ≤ n → (n - t) ^ 2 ≤ n → (2 * d - t) ^ 2 ≤ (4 * d - n + 2 - t) ^ 2 + 3 * n
+'RankThree95.pivot_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+cancel_vertices : ∀ (n t D : ℤ),
+  10000 ≤ n → 99 * n ≤ 100 * t → 1000 * (t * D) ≤ 2016 * n ^ 2 + 1000 * (t * (3 * n)) → D ≤ 8 * n
+'RankThree95.cancel_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IsMaxCut.defect_of_Q : ∀ {n : ℕ} {R A B : Finset (Fin n)} {E : Family n},
+  IsMaxCut R E A B →
+    E ⊆ Finset.powersetCard 2 R →
+      10000 ≤ n →
+        (↑n - ↑R.card) ^ 2 ≤ ↑n →
+          99 * n ≤ 100 * R.card →
+            1000 * (16 * ↑(Finset.card (singles R E)) + ∑ x ∈ R, (4 * ↑(incidence E x) - ↑n + 2 - ↑R.card) ^ 2) ≤
+                2016 * ↑n ^ 2 →
+              4 * ↑(Finset.card (cross A B \ E)) + (↑A.card - ↑B.card) ^ 2 ≤ 8 * ↑n
+'RankThree95.IsMaxCut.defect_of_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+@IsMaxCut.balance_of_Q : ∀ {n : ℕ} {R A B : Finset (Fin n)} {E : Family n},
+  IsMaxCut R E A B →
+    E ⊆ Finset.powersetCard 2 R →
+      10000 ≤ n →
+        (↑n - ↑R.card) ^ 2 ≤ ↑n →
+          99 * n ≤ 100 * R.card →
+            1000 * (16 * ↑(Finset.card (singles R E)) + ∑ x ∈ R, (4 * ↑(incidence E x) - ↑n + 2 - ↑R.card) ^ 2) ≤
+                2016 * ↑n ^ 2 →
+              4 * ↑(Finset.card (cross A B \ E)) + (↑A.card - ↑B.card) ^ 2 ≤ 8 * ↑n ∧
+                (48 * n ≤ 100 * A.card ∧ 100 * A.card ≤ 52 * n) ∧ 48 * n ≤ 100 * B.card ∧ 100 * B.card ≤ 52 * n
+'RankThree95.IsMaxCut.balance_of_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+@chargeHigh : {n : ℕ} → Finset (Fin n) → (Fin n → ℕ) → Finset (Fin n)
+'RankThree95.chargeHigh' depends on axioms: [propext, Quot.sound]
+@lowPairs : {n : ℕ} → Family n → (Fin n → ℕ) → Family n
+'RankThree95.lowPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@zeroPairs : {n : ℕ} → Family n → (Fin n → ℕ) → Family n
+'RankThree95.zeroPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@highPairs : {n : ℕ} → Family n → (Fin n → ℕ) → Family n
+'RankThree95.highPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@fee : {n : ℕ} → (Fin n → ℕ) → Fin n → ℤ
+'RankThree95.fee' does not depend on any axioms
+@weighted_incidence_sum : ∀ {n : ℕ} {R : Finset (Fin n)} {M : Family n},
+  (∀ Y ∈ M, Y ⊆ R) → ∀ (f : Fin n → ℤ), ∑ Y ∈ M, ∑ x ∈ Y, f x = ∑ x ∈ R, ↑(incidence M x) * f x
+'RankThree95.weighted_incidence_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@chargeHigh_mass : ∀ {n : ℕ} (R : Finset (Fin n)) (u : Fin n → ℕ),
+  n * (chargeHigh R u).card ≤ 10 * ∑ x ∈ chargeHigh R u, u x
+'RankThree95.chargeHigh_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@fee_sum : ∀ {n : ℕ} {R : Finset (Fin n)} {M : Family n} (u : Fin n → ℕ),
+  (∀ x ∈ R, 1000 * (incidence M x + u x) ≤ 520 * n) →
+    ∑ x ∈ R, ↑(incidence M x) * fee u x ≤ 190 * (↑n * ∑ x ∈ chargeHigh R u, ↑(u x))
+'RankThree95.fee_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@highPairs_card : ∀ {n : ℕ} {A B R : Finset (Fin n)} {M : Family n},
+  Disjoint A B →
+    A ∪ B = R → M ⊆ cross A B → ∀ (u : Fin n → ℕ), 4 * ↑(Finset.card (highPairs M u)) ≤ ↑(chargeHigh R u).card ^ 2
+'RankThree95.highPairs_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@highPairs_fee : ∀ {n : ℕ} {A B R : Finset (Fin n)} {M : Family n},
+  10000 ≤ n →
+    Disjoint A B →
+      A ∪ B = R →
+        M ⊆ cross A B →
+          ∀ (u : Fin n → ℕ),
+            (chargeHigh R u).card ≤ 200 →
+              400 * ↑n * ↑(Finset.card (highPairs M u)) ≤ 20 * (↑n * ∑ x ∈ chargeHigh R u, ↑(u x))
+'RankThree95.highPairs_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+@paid : {n : ℕ} → (Fin n → ℕ) → Finset (Fin n) → ℤ
+'RankThree95.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@paid_lower : ∀ {n : ℕ},
+  10000 ≤ n →
+    ∀ (u : Fin n → ℕ) {Y : Finset (Fin n)},
+      Y.card = 2 →
+        max (if ∀ x ∈ Y, 10 * u x < n then 399 * ↑n else 0) (if ∀ x ∈ Y, u x = 0 then 1000 * (↑n - 2) else 0) ≤ paid u Y
+'RankThree95.paid_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@paid_pos : ∀ {n : ℕ} {M : Family n},
+  10000 ≤ n →
+    ∀ (u : Fin n → ℕ),
+      (∀ Y ∈ M, Y.card = 2) →
+        max (399 * ↑n * ↑(Finset.card (lowPairs M u))) (1000 * (↑n - 2) * ↑(Finset.card (zeroPairs M u))) ≤
+          ∑ Y ∈ M, paid u Y
+'RankThree95.paid_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@paid_sum : ∀ {n : ℕ} {R : Finset (Fin n)} {M : Family n},
+  (∀ Y ∈ M, Y ⊆ R) →
+    ∀ (u : Fin n → ℕ),
+      ∑ Y ∈ M, paid u Y =
+        (↑n - 2) * 1000 * ↑(Finset.card M) - 3000 * ∑ x ∈ R, ↑(incidence M x) * ↑(u x) +
+            ∑ x ∈ R, ↑(incidence M x) * fee u x +
+          400 * ↑n * ↑(Finset.card (highPairs M u))
+'RankThree95.paid_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@charge_bound : ∀ {n : ℕ} {A B R : Finset (Fin n)} {M : Family n},
+  10000 ≤ n →
+    Disjoint A B →
+      A ∪ B = R →
+        M ⊆ cross A B →
+          ∀ (u : Fin n → ℕ),
+            (∀ x ∈ R, 1000 * (incidence M x + u x) ≤ 520 * n) →
+              (chargeHigh R u).card ≤ 200 →
+                -210 * ↑n * ↑(∑ x ∈ chargeHigh R u, u x) +
+                    max (399 * ↑n * ↑(Finset.card (lowPairs M u))) (1000 * (↑n - 2) * ↑(Finset.card (zeroPairs M u))) ≤
+                  (↑n - 2) * 1000 * ↑(Finset.card M) - 3000 * ∑ x ∈ R, ↑(incidence M x) * ↑(u x)
+'RankThree95.charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@q16 : {n : ℕ} → Finset (Fin n) → Family n → ℤ
+'RankThree95.q16' depends on axioms: [propext, Classical.choice, Quot.sound]
+@q16_nonneg : ∀ {n : ℕ} (R : Finset (Fin n)) (E : Family n), 0 ≤ q16 R E
+'RankThree95.q16_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@q16_identity : ∀ {n : ℕ} {R : Finset (Fin n)} {E : Family n},
+  E ⊆ Finset.powersetCard 2 R →
+    Finset.card (singles R E) + ∑ x ∈ R, incidence E x ^ 2 = R.card * Finset.card E + 3 * Finset.card (tri R E) →
+      2 * eightE ↑n ↑R.card ↑(Finset.card E) ↑(Finset.card (tri R E)) =
+        4 * (↑n - 2) * ((↑n - ↑R.card) ^ 2 - ↑n) - ↑R.card * (↑n - ↑R.card - 2) ^ 2 + q16 R E
+'RankThree95.q16_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+q16_bound : ∀ (n t q v : ℤ),
+  10000 ≤ n →
+    0 ≤ t →
+      t ≤ n →
+        0 ≤ q →
+          v ≤ -n ^ 2 + 8 * n →
+            2 * v = 4 * (n - 2) * ((n - t) ^ 2 - n) - t * (n - t - 2) ^ 2 + q →
+              (n - t) ^ 2 ≤ n ∧ 99 * n ≤ 100 * t ∧ 1000 * q ≤ 2016 * n ^ 2
+'RankThree95.q16_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@competitor_q : ∀ {n : ℕ} {R : Finset (Fin n)} {E : Family n},
+  10000 ≤ n →
+    E ⊆ Finset.powersetCard 2 R →
+      weight (fromGraph R E) ≤ minimum95 n →
+        (↑n - ↑R.card) ^ 2 ≤ ↑n ∧ 99 * n ≤ 100 * R.card ∧ 1000 * q16 R E ≤ 2016 * ↑n ^ 2
+'RankThree95.competitor_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+@internalD : {n : ℕ} → Finset (Fin n) → Finset (Fin n) → Family n → Fin n → ℕ
+'RankThree95.internalD' depends on axioms: [propext, Classical.choice, Quot.sound]
+@internal_swap : ∀ {n : ℕ} (A B : Finset (Fin n)) (E : Family n), internalD B A E = internalD A B E
+'RankThree95.internal_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@internal_left : ∀ {n : ℕ} {A B : Finset (Fin n)} {E : Family n},
+  Disjoint A B → ∀ {x : Fin n}, x ∈ A → internalD A B E x = incidence (Finset.powersetCard 2 A ∩ E) x
+'RankThree95.internal_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+@internal_sum : ∀ {n : ℕ} {A B R : Finset (Fin n)} {E : Family n},
+  IsMaxCut R E A B →
+    ∑ x ∈ R, internalD A B E x = 2 * ((Finset.powersetCard 2 A ∩ E).card + (Finset.powersetCard 2 B ∩ E).card)
+'RankThree95.internal_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@internal_cap : ∀ {n : ℕ} {A B R : Finset (Fin n)} {E : Family n},
+  IsMaxCut R E A B →
+    100 * A.card ≤ 52 * n →
+      100 * B.card ≤ 52 * n → ∀ x ∈ R, 1000 * (incidence (cross A B \ E) x + internalD A B E x) ≤ 520 * n
+'RankThree95.internal_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@positive_inside : ∀ {n : ℕ} {A : Finset (Fin n)} {D : Family n},
+  D ⊆ Finset.powersetCard 2 A → (∀ x ∈ A, 0 < incidence D x) → 2 * Finset.card D = A.card + A.card % 2 → inside A D
+'RankThree95.positive_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+@row.attains : ∀ {n : ℕ} {F : Family n} {s r p : ℤ},
+  row F s r p → 10000 ≤ n → winner (↑n) s r p → weight F = minimum95 n
+'RankThree95.row.attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+@zeros : {n : ℕ} → Finset (Fin n) → (Fin n → ℕ) → Finset (Fin n)
+'RankThree95.zeros' depends on axioms: [propext, Quot.sound]
+@zero_pair_absent : ∀ {n : ℕ} {A B R : Finset (Fin n)} {E : Family n},
+  IsMaxCut R E A B →
+    covered R E → ∀ {x y : Fin n}, x ∈ A → y ∈ B → internalD A B E x = 0 → internalD A B E y = 0 → {x, y} ∉ E
+'RankThree95.zero_pair_absent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@zero_count : ∀ {n : ℕ} {A B R : Finset (Fin n)} {E : Family n},
+  IsMaxCut R E A B →
+    covered R E →
+      ∀ (u : Fin n → ℕ),
+        u = internalD A B E → (zeros A u).card * (zeros B u).card ≤ {Y ∈ cross A B \ E | ∀ x ∈ Y, u x = 0}.card
+'RankThree95.zero_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@degree_surplus : ∀ {n : ℕ} {A B R : Finset (Fin n)} {E : Family n},
+  IsMaxCut R E A B →
+    10000 ≤ n →
+      ∀ (u : Fin n → ℕ),
+        R.card + ∑ x ∈ R with n ≤ 10 * u x, u x ≤
+          ∑ x ∈ R, u x + (zeros A u).card + (zeros B u).card + {x ∈ R | n ≤ 10 * u x}.card
+'RankThree95.degree_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+@force_inside : ∀ {n : ℕ} {A B R : Finset (Fin n)} {E : Family n},
+  IsMaxCut R E A B →
+    (zeros A (internalD A B E)).card = 0 →
+      2 * (Finset.powersetCard 2 A ∩ E).card = A.card + A.card % 2 → inside A (Finset.powersetCard 2 A ∩ E)
+'RankThree95.force_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+exactComparison : ∀ (n a b e T k l m z mLL H W U V : ℤ),
+  10000 ≤ n →
+    48 * n ≤ 100 * a →
+      48 * n ≤ 100 * b →
+        99 * n ≤ 100 * (a + b) →
+          a + b ≤ n →
+            0 ≤ k →
+              0 ≤ l →
+                U * V ≤ z →
+                  0 ≤ mLL →
+                    0 ≤ U →
+                      U ≤ V →
+                        V ≤ b →
+                          0 ≤ H →
+                            0 ≤ W →
+                              n * H ≤ 10 * W →
+                                W = 0 ∨ n ≤ 10 * W →
+                                  (W = 0 → m = mLL) →
+                                    a + b - U - V + W - H ≤ 2 * (k + l) →
+                                      (U = 0 → a ≤ 2 * k) →
+                                        1000 * ((n - 2) * (a * b - e) + 3 * T) ≤ 126 * n ^ 2 →
+                                          1000 * (3 * b - (n - 2)) * k + 1000 * (3 * a - (n - 2)) * l - 210 * n * W +
+                                                max (399 * n * mLL) (1000 * (n - 2) * z) ≤
+                                              1000 * ((n - 2) * (a * b - e) + 3 * T) →
+                                            eightE n (a + b) e T ≤ -Bval n →
+                                              U = 0 ∧
+                                                2 * k = a + a % 2 ∧ l = 0 ∧ m = 0 ∧ winner n (n - a - b) (a - b) (a % 2)
+'RankThree95.exactComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+cost95 : ℤ → ℤ → ℤ → ℤ → ℤ → ℤ
+'RankThree95.cost95' does not depend on any axioms
+cost95_identity : ∀ (n a b e T : ℤ),
+  eightE n (a + b) e T = 2 * (n - 2) * ((n - a - b) ^ 2 - n + (a - b) ^ 2) + 8 * cost95 n a b e T
+'RankThree95.cost95_identity' depends on axioms: [propext, Quot.sound]
+cost95_upper : ∀ (n a b e T : ℤ),
+  10000 ≤ n → eightE n (a + b) e T ≤ -n ^ 2 + 8 * n → 1000 * cost95 n a b e T ≤ 126 * n ^ 2
+'RankThree95.cost95_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@cost95_le : ∀ {n : ℕ} {A B R : Finset (Fin n)} {E : Family n},
+  IsMaxCut R E A B →
+    E ⊆ Finset.powersetCard 2 R →
+      10000 ≤ n →
+        weight (fromGraph R E) ≤ minimum95 n →
+          1000 * cost95 ↑n ↑A.card ↑B.card ↑(Finset.card E) ↑(Finset.card (tri R E)) ≤ 126 * ↑n ^ 2
+'RankThree95.cost95_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+cost95_lower : ∀ (n a b e T m k l I D : ℤ),
+  e + m = a * b + k + l →
+    b * k + a * l + I ≤ T + D →
+      (n - 2) * m + (3 * b - (n - 2)) * k + (3 * a - (n - 2)) * l + 3 * I - 3 * D ≤ cost95 n a b e T
+'RankThree95.cost95_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+@coarse_charge95 : ∀ {n : ℕ} {A B R : Finset (Fin n)} {E : Family n},
+  IsMaxCut R E A B →
+    100 * A.card ≤ 52 * n →
+      100 * B.card ≤ 52 * n →
+        1000 * ∑ x ∈ R, incidence (cross A B \ E) x * internalD A B E x ≤ 1040 * n * Finset.card (cross A B \ E)
+'RankThree95.coarse_charge95' depends on axioms: [propext, Classical.choice, Quot.sound]
+coarse_bound95 : ∀ (n a b e T m k l D : ℤ),
+  10000 ≤ n →
+    48 * n ≤ 100 * a →
+      48 * n ≤ 100 * b →
+        m ≤ 2 * n →
+          0 ≤ k →
+            0 ≤ l →
+              e + m = a * b + k + l →
+                b * k + a * l ≤ T + D → 1000 * D ≤ 1040 * n * m → 1000 * cost95 n a b e T ≤ 126 * n ^ 2 → k + l ≤ 10 * n
+'RankThree95.coarse_bound95' depends on axioms: [propext, Classical.choice, Quot.sound]
+@coarse_internal : ∀ {n : ℕ} {A B R : Finset (Fin n)} {E : Family n},
+  IsMaxCut R E A B →
+    E ⊆ Finset.powersetCard 2 R →
+      10000 ≤ n →
+        weight (fromGraph R E) ≤ minimum95 n →
+          (Finset.powersetCard 2 A ∩ E).card + (Finset.powersetCard 2 B ∩ E).card ≤ 10 * n
+'RankThree95.coarse_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+@high_data : ∀ {n : ℕ},
+  10000 ≤ n →
+    ∀ (u : Fin n → ℕ) (R : Finset (Fin n)),
+      ∑ x ∈ R, u x ≤ 20 * n →
+        (chargeHigh R u).card ≤ 200 ∧ (∑ x ∈ chargeHigh R u, u x = 0 ∨ n ≤ 10 * ∑ x ∈ chargeHigh R u, u x)
+'RankThree95.high_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+@low_all : ∀ {n : ℕ} {R : Finset (Fin n)} {M : Family n},
+  10000 ≤ n →
+    ∀ (u : Fin n → ℕ),
+      M ⊆ Finset.powersetCard 2 R → ∑ x ∈ chargeHigh R u, u x = 0 → Finset.card M = Finset.card (lowPairs M u)
+'RankThree95.low_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+@recovered_graph : ∀ {n : ℕ} {A B R : Finset (Fin n)} {E : Family n},
+  IsMaxCut R E A B →
+    E ⊆ Finset.powersetCard 2 R →
+      Finset.card (cross A B \ E) = 0 →
+        (Finset.powersetCard 2 B ∩ E).card = 0 → E = cross A B ∪ Finset.powersetCard 2 A ∩ E
+'RankThree95.recovered_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+Competition95 : Prop
+'RankThree95.Competition95' depends on axioms: [propext, Classical.choice, Quot.sound]
+exact_of_competition : Competition95 → Exact95
+'RankThree95.exact_of_competition' depends on axioms: [propext, Classical.choice, Quot.sound]
+@oriented : ∀ {n : ℕ} {A B R : Finset (Fin n)} {E : Family n},
+  10000 ≤ n →
+    IsMaxCut R E A B →
+      covered R E →
+        weight (fromGraph R E) ≤ minimum95 n →
+          (zeros A (internalD A B E)).card ≤ (zeros B (internalD A B E)).card →
+            ∃ s r p, winner (↑n) s r p ∧ row (fromGraph R E) s r p
+'RankThree95.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+@competition : Competition95
+'RankThree95.competition' depends on axioms: [propext, Classical.choice, Quot.sound]
+exact95 : Exact95
+'RankThree95.exact95' depends on axioms: [propext, Classical.choice, Quot.sound]
+built Audit95
+replaying Domain95
+kernel OK Domain95
+replaying Arithmetic95
+kernel OK Arithmetic95
+replaying Target95
+kernel OK Target95
+replaying Margin95
+kernel OK Margin95
+replaying Graph95
+kernel OK Graph95
+replaying Rows95
+kernel OK Rows95
+replaying Cut95
+kernel OK Cut95
+replaying Pivot95
+kernel OK Pivot95
+replaying Weight95
+kernel OK Weight95
+replaying Counts95
+kernel OK Counts95
+replaying Delta95
+kernel OK Delta95
+replaying Template95
+kernel OK Template95
+replaying Orbit95
+kernel OK Orbit95
+replaying Balance95
+kernel OK Balance95
+replaying Charges95
+kernel OK Charges95
+replaying Energy95
+kernel OK Energy95
+replaying Structure95
+kernel OK Structure95
+replaying Isolates95
+kernel OK Isolates95
+replaying Compare95
+kernel OK Compare95
+replaying Coarse95
+kernel OK Coarse95
+replaying Mass95
+kernel OK Mass95
+replaying Final95
+kernel OK Final95
+replaying Main95
+kernel OK Main95
+replaying Audit95
+kernel OK Audit95

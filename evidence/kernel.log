@@ -1,0 +1,48 @@
+replaying Domain95
+kernel OK Domain95
+replaying Arithmetic95
+kernel OK Arithmetic95
+replaying Target95
+kernel OK Target95
+replaying Margin95
+kernel OK Margin95
+replaying Graph95
+kernel OK Graph95
+replaying Rows95
+kernel OK Rows95
+replaying Cut95
+kernel OK Cut95
+replaying Pivot95
+kernel OK Pivot95
+replaying Weight95
+kernel OK Weight95
+replaying Counts95
+kernel OK Counts95
+replaying Delta95
+kernel OK Delta95
+replaying Template95
+kernel OK Template95
+replaying Orbit95
+kernel OK Orbit95
+replaying Balance95
+kernel OK Balance95
+replaying Charges95
+kernel OK Charges95
+replaying Energy95
+kernel OK Energy95
+replaying Structure95
+kernel OK Structure95
+replaying Isolates95
+kernel OK Isolates95
+replaying Compare95
+kernel OK Compare95
+replaying Coarse95
+kernel OK Coarse95
+replaying Mass95
+kernel OK Mass95
+replaying Final95
+kernel OK Final95
+replaying Main95
+kernel OK Main95
+replaying Audit95
+kernel OK Audit95
