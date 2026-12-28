@@ -1,0 +1,12 @@
+name = "rankthree"
+version = "1.0.0"
+defaultTargets = ["RankThree"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "RankThree"
+roots = ["Domain95", "Arithmetic95", "Target95", "Margin95", "Graph95", "Rows95", "Cut95", "Pivot95", "Weight95", "Counts95", "Delta95", "Template95", "Orbit95", "Balance95", "Charges95", "Energy95", "Structure95", "Isolates95", "Compare95", "Coarse95", "Mass95", "Final95", "Main95", "Audit95"]
