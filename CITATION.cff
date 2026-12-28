@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the paper and the version of the proof that you use."
+title: "Minimum LYM weight of maximal antichains of rank at most three"
+authors:
+  - family-names: Zuo
+    given-names: Bowen
+    affiliation: East China University of Science and Technology
+    email: blackwhitez246@gmail.com
+  - family-names: Luo
+    given-names: Xiaojuan
+    affiliation: East China University of Science and Technology
+    email: luoxj@ecust.edu.cn
+version: "1.0.0"
+repository-code: "https://github.com/AlexZander-666/rank-three-lym-minimum"
+license: MIT

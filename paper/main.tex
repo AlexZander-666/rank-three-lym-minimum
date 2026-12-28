@@ -1,0 +1,318 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,a4paper]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks,pdfauthor={Bowen Zuo and Xiaojuan Luo},pdftitle={Minimum LYM weight of maximal antichains of rank at most three}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathcal F}
+\newcommand{\refg}{E_{\mathrm{ref}}}
+\newcommand{\LL}{m_{\mathrm{LL}}}
+\setlength{\parskip}{2pt}
+\allowdisplaybreaks
+\title{Minimum LYM weight of maximal antichains\\ of rank at most three}
+\author{Bowen Zuo \quad and \quad Xiaojuan Luo\thanks{Corresponding author: \texttt{luoxj@ecust.edu.cn}.}\\[4pt]
+\small East China University of Science and Technology\\
+\small\texttt{blackwhitez246@gmail.com}\quad\texttt{luoxj@ecust.edu.cn}}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each $n\ge 10000$ we determine the minimum Lubell weight of an
+antichain maximal in the Boolean lattice whose members have size at most
+three. The minimum is $1/2-1/(4n)+O(n^{-2})$. We give the exact correction
+for every residue class modulo four. There are two nonisomorphic minimizers
+when $n\equiv 2,3\pmod4$ and one otherwise. Counting triples that span a
+single edge gives a nearly complete cut in an auxiliary graph. A bound on
+the cost of missing edges then forces a matching, with one three-vertex path
+when parity requires it.
+\end{abstract}
+
+\section{The minimum and all minimizers}
+An antichain $\F\subseteq 2^{[n]}$ is maximal if every subset of $[n]$
+is comparable by inclusion with a member of $\F$. In particular, we test
+maximality against sets of every size. Write
+\[
+ L(\F)=\sum_{Y\in\F}\binom n{|Y|}^{-1}.
+\]
+Horn, Paprzycki and Walsh \cite[Section 6, Question 3]{hpw} ask for the
+minimum under a fixed rank cap $K\ge3$, allowing an asymptotic answer.
+Their Proposition 4.7 treats $K\le2$. For ranks two and three,
+Gr\"uttm\"uller et al.\ \cite[Corollary 5]{flat} obtain the limit $1/2$.
+The limit with all ranks up to three also equals $1/2$ \cite{rank}.
+Convergence for a general fixed cap is treated in \cite{cap}.
+Here we study the finite minimum and its equality cases at cap three.
+
+\begin{theorem}\label{main}
+Let $n\ge10000$ and $M=n(n-1)(n-2)$. Over all maximal antichains whose
+members have size at most three, allowing the empty set, the minimum is
+\[
+ \frac12-\frac{B_n}{4M}.
+\]
+The table gives $B_n$ and the parameters of all minimizers up to relabeling.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$n\bmod4$ & $B_n$ & $(s,r,p)$\\
+\midrule
+0 & $(n-2)(n-4)$ & $(1,1,0)$\\
+1 & $(n-1)(n-5)$ & $(1,0,0)$\\
+2 & $(n-2)(n-6)$ & $(1,1,1),\ (2,0,0)$\\
+3 & $n^2-8n+3$ & $(0,1,0),\ (1,0,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Partition $[n]$ into $S,A,B$ of sizes $s,a=(n-s+r)/2,b=(n-s-r)/2$,
+respectively. Let $p=a\bmod 2$. For $p=0$ let $D$ be a perfect matching on $A$.
+For $p=1$ let $D$ consist of a three-vertex path and a perfect matching on
+the remaining vertices. Take the singletons in $S$, all pairs in $B$, the
+pairs in $A$ outside $D$, and all triples formed by an edge of $D$ and a
+vertex of $B$.
+\end{theorem}
+Each parameter choice specifies one orbit, since the components of $D$ can
+be matched by a bijection. In each tie the numbers of singletons differ.
+We make no claim that the threshold is sharp.
+
+\section{Deleting singletons and pricing triangles}
+If $\varnothing\in\F$ then $\F=\{\varnothing\}$ has weight one.
+Otherwise delete the points $S$ selected as singletons and put
+$R=[n]\setminus S$, $s=|S|$, $t=n-s$. No other member meets $S$.
+If $t=0$ the weight is one. If $t=1$ the remaining singleton has no
+comparable member, which is impossible.
+
+For $t\ge2$, use the graph representation of \cite[p.~2]{flat} on $R$.
+The edges of $G$ are the unselected pairs. A selected triple must be a
+triangle and every triangle must be selected, since otherwise it has no
+comparable member. Each edge must lie in a triangle for the same reason.
+Conversely, these conditions suffice. Select the singletons in $S$, the
+nonedges on $R$ and all triangles. They form an antichain. Every set
+meeting $S$ contains a selected singleton. Each pair on $R$ is selected
+or lies in a selected triple, which also settles all singletons on $R$,
+including isolated vertices. Each larger set in $R$ contains a nonedge
+or a triangle. The empty set is comparable with every member.
+
+Let $e,T$ count edges and unordered triangles. Then
+\begin{equation}
+ L=\frac{s}{n}+\frac{\binom t2-e}{\binom n2}+\frac{T}{\binom n3}.
+\end{equation}
+The relative price of a triangle is $3/(n-2)$, even after deletion.
+The unit-price classification in \cite[Theorem 3]{flat} does not apply.
+Theorem 4 there has an error term $o(t^2)$, and its hypothesis
+$3/(n-2)\ge3/t$ here requires $s\le2$. We need a comparison that also
+distinguishes ties at the constant scale. Put $E=M(L-1/2)/2$ and
+$F=(n-2)e-3T=(n-5)e+3(e-T)$. Then
+\begin{equation}
+ E=\frac{n-2}{4}\{n(n-1)-2st\}-F.
+\end{equation}
+On $R=A\sqcup B$ take all cross edges and the graph $D$ of
+Theorem~\ref{main}. For $a\ge2$, $b\ge1$ every edge has a triangle
+witness. Put $r=a-b$, $p=a\bmod 2$, $k_0=(a+p)/2$. Since
+$e=ab+k_0$ and $T=bk_0$, we obtain
+\begin{equation}
+ 8\refg=2(n-2)(s^2-n+r^2)+(n-3s-3r+4)(n-s+r+2p).
+\end{equation}
+All displayed winners have $n-s+r\equiv2p\pmod4$ and give
+$8\refg=-B_n$ by substitution. Hence it suffices to consider competitors
+satisfying
+\begin{equation}
+ E\le -n^2/8+n .
+\end{equation}
+This excludes both cases of weight one. All terminating decimals below
+are exact.
+
+\section{A large cut from one-edge triples}
+Let $P$ count unordered triples spanning exactly one edge. For each edge
+$xy$, write $c_{xy}$ for its number of common neighbors and $d_x,d_y$
+for the degrees. There are $t-d_x-d_y+c_{xy}$ choices for a third
+vertex adjacent to neither endpoint. Summing counts every such triple
+once, while the common-neighbor counts sum to $3T$. Consequently
+\[
+ P=te-\sum_xd_x^2+3T,\qquad
+ F=(n-2+t)e-\sum_xd_x^2-P .
+\]
+Set $h=(n-2+t)/4$. Completing the square using $\sum_xd_x=2e$ gives
+\begin{equation}
+ E=\frac{(n-2)(s^2-n)}4-\frac{t(s-2)^2}{16}+Q,
+ \qquad Q=P+\sum_x(d_x-h)^2 .
+\end{equation}
+For $s\ge1$ use $(s-2)^2\le s^2$ and (4) to get
+$Q+(3n-8)s^2/16\le n^2/8+n/2$. For $s=0$ we get
+$Q\le n^2/8+3n/4$. In either case,
+\begin{equation}
+ s\le\sqrt n,\qquad t\ge0.99n,\qquad Q\le0.126n^2.
+\end{equation}
+
+Let $P_v$ count the triples in $P$ containing $v$. Since
+$\sum_vP_v=3P$, some $v$ satisfies
+$(d_v-h)^2+P_v\le3Q/t<0.4n$. Thus
+$|d_v-t/2|\le\sqrt{0.4n}+(s+2)/4<\sqrt n$.
+In the cut separating $N(v)$ from its complement, each missing cross
+edge gives a distinct one-edge triple containing $v$. This cut has at
+least $d_v(t-d_v)-P_v\ge t^2/4-1.4n$ edges.
+Choose a maximum cut $A,B$, put $a=|A|$, $b=|B|$, and let $m$ count
+missing cross edges. As $ab-m\ge t^2/4-1.4n$,
+\begin{equation}
+ m+(a-b)^2/4\le2n,\qquad 0.48n\le a,b\le0.52n.
+\end{equation}
+Indeed $|a-t/2|\le\sqrt{2n}\le1.5\sqrt n$. Write $u_x$ for internal
+degree and $m_x$ for the number of missing neighbors across the cut.
+Moving $x$ cannot increase the cut size, so
+\begin{equation}
+ u_x+m_x\le\text{size of the opposite side}\le0.52n .
+\end{equation}
+\section{A strict bound for arbitrary competitors}
+Let $k,l$ count the edges inside $A,B$, respectively, and put $K=k+l$.
+Write $I$ for the number of triangles entirely on one side. Let $\Delta$
+count pairs consisting of an internal edge and a vertex across the cut
+that fails to be a common neighbor. A triangle meeting both sides has a
+unique internal edge. Thus
+\[
+ e=ab-m+K,\qquad T=bk+al-\Delta+I .
+\]
+With $c_A=3b-(n-2)$ and $c_B=3a-(n-2)$, (2) becomes
+\begin{equation}
+\begin{aligned}
+ E&=\frac{n-2}{4}\{s^2-n+(a-b)^2\}+C,\\
+ C&=(n-2)m+c_A k+c_B l-3\Delta+3I .
+\end{aligned}
+\end{equation}
+By (4) and (7),
+\begin{equation}
+ C\le n^2/8+n/2\le0.126n^2,\qquad c_A,c_B\ge0.44n .
+\end{equation}
+Sum over missing cross edges $xy$. Every failure counted by $\Delta$
+requires at least one such edge. A failure with two missing edges can be
+counted twice. With $w_{xy}=n-2-3(u_x+u_y)$ this gives
+\begin{equation}
+ \Delta\le\sum_{xy}(u_x+u_y),\qquad
+ C\ge c_Ak+c_Bl+3I+\sum_{xy}w_{xy}.
+\end{equation}
+Using $u_x+u_y\le n$ and $m\le2n$ first gives
+$0.44nK\le0.126n^2+(2n+2)2n$, hence $K\le10n$.
+
+\subsection{Paying for missing edges}
+Call $x$ high if $u_x\ge0.1n$ and low otherwise. Write $H$ for the
+number of high vertices and $W$ for their total internal degree. Thus
+$H\le10W/n$, $W\le2K$, and $H\le200$. Put
+$f_x=\max(3u_x-0.699n,0)$. For a missing cross edge with both ends low,
+$w_{xy}\ge0.399n$, and it is exactly $n-2$ if both degrees vanish.
+With just $x$ high we have $w_{xy}\ge-f_x$, since
+$n-2-0.3n\ge0.699n$. With both ends high,
+$w_{xy}\ge-f_x-f_y-0.4n$, using $3u_x-f_x\le0.699n$.
+
+By (8) the total charge to a single high vertex satisfies
+\begin{equation}
+ f_xm_x\le0.19n u_x .
+\end{equation}
+Indeed for $z=u_x/n$ with $3z>0.699$,
+\[
+ 0.19z-(3z-0.699)(0.52-z)=3z^2-2.069z+0.36348>0
+\]
+by the discriminant $-0.080999$. Otherwise $f_x=0$. At most $H^2/4$
+missing cross edges have two high ends, and
+$0.4nH^2/4\le0.02nW$ by the bounds on $H$. The total negative
+contribution is therefore bounded in magnitude by $0.21nW$, leaving
+all low--low terms available.
+
+\subsection{Orienting the cut}
+Let $U,V$ count vertices of internal degree zero on the two sides.
+Every one of these $UV$ pairs is missing. A triangle witnessing such
+an edge would give an internal neighbor to one of its endpoints.
+Counting one unit for every internally nonisolated vertex, and then
+the remaining degree at high vertices, yields
+$2K\ge t-U-V+W-H$. Therefore
+\begin{equation}
+\begin{aligned}
+ C&\ge0.44nK-0.21nW+(n-2)UV\\
+  &\ge0.22n(t-U-V)+0.009nW+0.99nUV .
+\end{aligned}
+\end{equation}
+Here $0.22(1-10/n)-0.21\ge0.009$. If $U,V$ were both positive,
+$2UV\ge U+V$ would give $C\ge0.22nt>0.126n^2$, contrary to (10).
+Interchange sides if necessary to arrange $U=0$.
+
+\subsection{Equality forces the construction}
+Now $k\ge k_0=\lceil a/2\rceil$. If $W>0$, then $W\ge0.1n$ and
+\[
+ 2(K-k_0)\ge W-H-1\ge(1-20/n)W .
+\]
+It follows that $K-k_0\ge0.499W$, also true when $W=0$. Let $\LL$
+count the missing cross edges with both endpoints low. Retaining their
+positive terms gives
+\begin{equation}
+\begin{aligned}
+ C-c_Ak_0
+ &\ge c_A(k-k_0)+c_Bl-0.21nW+0.399n\LL+3I\\
+ &\ge0.019n(K-k_0)+0.399n\LL+3I\ge0 ,
+\end{aligned}
+\end{equation}
+since $0.44-0.21/0.499=239/12475>0.019$.
+
+By (9) the left side is $E-\refg$ with the same $n,s,a,b$. The
+reference graph is admissible by (7), regardless of whether this cut
+remains maximum in it. A global minimizer therefore has $K=k_0$,
+forcing $W=0$, so $m=\LL=0$. We have $k=k_0$ and $l=0$.
+The internal degrees in $A$ are all positive and sum to $2k_0$.
+For even $a$ every degree is one. For odd $a$ one vertex has degree
+two, its two neighbors have degree one, and the rest form a matching.
+Conversely these graphs have $\Delta=I=m=l=0$ and attain equality.
+In particular a universal vertex cannot occur in an extremal graph:
+its internal degree would be at least $0.48n-1$, forcing $W>0$.
+\section{The integer comparison}
+Expanding (3) gives
+\begin{equation}
+\begin{aligned}
+ 8\refg&=-n^2+6n+nD_0+R_0,\\
+ D_0&=2(s-1)^2+2r(r-1)+2p,\\
+ R_0&=-s^2-4s-7r^2+4r+2p(4-3s-3r).
+\end{aligned}
+\end{equation}
+Here $s\ge0$, $r$ can be negative, $p\in\{0,1\}$ and
+$n-s+r\equiv2p\pmod4$. Thus $D_0$ is even and nonnegative. We have
+\[
+ R_0\ge-s^2-10s-7r^2-10|r|
+ \ge-6s^2-5-17r^2\ge-17D_0-34 .
+\]
+Indeed $10s\le5s^2+5$, $|r|\le r^2$, $s^2\le2(s-1)^2+2$ and
+$r^2\le2r(r-1)+1$. If $D_0\ge4$, then $nD_0+R_0\ge4n-102>2n$,
+whereas every residue has a construction with $nD_0+R_0\le2n$.
+We are left with $r\in\{0,1\}$ and $(s-1)^2+p\le1$. The congruence
+assigns each of the eight possibilities to exactly one residue.
+\begin{center}
+\begin{tabular}{ccrrcr}
+\toprule
+$n\bmod4$ & $s$ & $r$ & $p$ & $D_0$ & $R_0$\\
+\midrule
+0 & 1 & 1 & 0 & 0 & $-8$\\
+0 & 0 & 0 & 0 & 2 & $0$\\
+1 & 1 & 0 & 0 & 0 & $-5$\\
+1 & 2 & 1 & 0 & 2 & $-15$\\
+2 & 1 & 1 & 1 & 2 & $-12$\\
+2 & 2 & 0 & 0 & 2 & $-12$\\
+3 & 0 & 1 & 0 & 2 & $-3$\\
+3 & 1 & 0 & 1 & 2 & $-3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Minimizing $nD_0+R_0$ in each pair of rows and using
+$L=1/2+2E/M$ gives the asserted minimum and all the equality cases.
+\hfill$\square$
+
+\paragraph{Contributions.}
+Bowen Zuo provided the ideas, decisions and methods and coordinated the
+research. Xiaojuan Luo supervised the overall research direction.
+AI assisted with writing code and preparing the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{hpw} P.~Horn, A.~Paprzycki and S.~L.~Walsh,
+\emph{Maximal antichains of small LYM weight},
+\href{https://arxiv.org/abs/2612.22488v1}{arXiv:2612.22488v1} (2026).
+\bibitem{flat} M.~Gr\"uttm\"uller, S.~Hartmann, T.~Kalinowski,
+U.~Leck and I.~T.~Roberts, Maximal flat antichains of minimum weight,
+\emph{Electron. J. Combin.} \textbf{16} (2009), no.~1,
+\href{https://doi.org/10.37236/158}{R69}.
+\bibitem{rank} ElonSG, \emph{The limiting minimum at rank three},
+\href{https://github.com/the-omega-institute/trureturing/blob/c2ecf90a0b6d62df0b0d1bd03cabfe0398b0cd9b/Blueprint/D5/S3/Combinatorics/LymRankThree/Result.md}{trureturing, pull request 44544, revision \texttt{c2ecf90}} (2026).
+\bibitem{cap} onemunanoyo, \emph{The fixed-cap maximal-antichain LYM minimum has a limit},
+\href{https://github.com/onemunanoyo/capped-lym-limit/tree/edced36d0456aca582c744dfea2908c0ef49f217}{revision \texttt{edced36}} (2026).
+\end{thebibliography}
+\end{document}
+
